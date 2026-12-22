@@ -1,0 +1,1 @@
+"""Analytics over normalized local GRID tables."""

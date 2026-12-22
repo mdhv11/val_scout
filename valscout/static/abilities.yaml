@@ -1,0 +1,73 @@
+placeable:
+  - trapwire
+  - cypher trapwire
+  - spycam
+  - alarmbot
+  - turret
+  - killjoy alarmbot
+  - killjoy turret
+  - trademark
+  - chamber trademark
+  - sonic sensor
+  - deadlock sensor
+  - shear
+  - vyse shear
+  - barrier mesh
+  - sage barrier orb
+recon:
+  - recon bolt
+  - sova recon bolt
+  - owl drone
+  - haunt
+  - fade haunt
+  - prowler
+  - zero point
+  - gekko dizzy
+  - dizzy
+  - seeker
+  - trailblazer
+  - neural theft
+  - spycam tag
+  - zero point
+  - zero point suppression
+smoke:
+  - dark cover
+  - smoke screen
+  - toxic screen
+  - cyber cage
+  - sky smoke
+  - poison cloud
+  - cloudburst
+  - nebula
+  - astral form smoke
+  - harbor cove
+  - high tide
+  - ruse
+  - clove ruse
+stall:
+  - snake bite
+  - molly
+  - incendiary
+  - swarm grenade
+  - nanoswarm
+  - slow orb
+  - sage slow orb
+  - gravity well
+  - aftershock
+  - orbital strike
+  - lockdown
+  - rolling thunder
+  - steel garden
+  - gravnet
+  - mosh pit
+  - wingman plant
+  - cosmic divide
+flash:
+  - flashpoint
+  - curveball
+  - guiding light
+  - leer
+  - paranoia
+  - flash drive
+  - updraft flash
+  - dizzy flash

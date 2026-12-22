@@ -1,0 +1,84 @@
+{
+  "source": "https://valorant-api.com/v1/maps",
+  "coordinate_order": "swap_xy",
+  "maps": {
+    "ascent": {
+      "name": "Ascent", "uuid": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319", "map_url": "/Game/Maps/Ascent/Ascent",
+      "transform": {"x_multiplier": 0.00007, "y_multiplier": -0.00007, "x_scalar_to_add": 0.813895, "y_scalar_to_add": 0.573242},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["A Tree",3980.9062,-5938.758],["A Lobby",4489.032,-3014.0515],["A Main",5321.6206,-4710.1274],["A Window",4023.0244,-8180.692],["A Site",6153.585,-6626.2114],["Attacker Spawn",60,50],["B Lobby",-1490.5864,-1389.9706],["B Main",-1983.6713,-5840.8125],["B Boat House",-4484.774,-7763.3584],["Mid Bottom",1122.2262,-5951.704],["B Site",-2344.065,-7548.511],["Mid Catwalk",2315.7944,-4127.2554],["Mid Cubby",3387.3167,-5129.764],["Defender Spawn",1995.2354,-9744.923],["A Garden",3773.6653,-7551.3535],["Mid Market",1089.1044,-7363.1914],["Mid Courtyard",1222.7029,-4586.6],["Mid Link",-632.0929,-4280.2573],["Mid Pizza",1801.5667,-7262.1704],["A Rafters",6129.893,-8210],["Mid Top",2753.9297,-2129.6155],["A Wine",7358.7407,-4689.2705]]
+    },
+    "split": {
+      "name": "Split", "uuid": "d960549e-485c-e861-8d71-aa9d1aed12a2", "map_url": "/Game/Maps/Bonsai/Bonsai",
+      "transform": {"x_multiplier": 0.000078, "y_multiplier": -0.000078, "x_scalar_to_add": 0.842188, "y_scalar_to_add": 0.697578},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["A Back",7345.049,-7858.0405],["A Lobby",6814.217,-2457.7468],["A Main",6279.9795,-4492.833],["A Rafters",5434.726,-6258.442],["A Ramps",4330,-4750],["A Screens",5648.7144,-8868.611],["A Sewer",4862.6064,-2367.2578],["A Site",6588.6597,-6761.131],["A Tower",4636.7925,-6748.2334],["Attacker Spawn",1901.97,59.588867],["B Alley",-1158.0048,-8066.301],["B Back",-3107.181,-7417.2607],["B Link",-27.670135,-2369.784],["B Garage",-2190.7827,-3848.0293],["B Rafters",-637.1397,-6070.6167],["B Site",-2167.2456,-6264.7715],["B Stairs",1061.493,-6760.976],["B Tower",168.89589,-5290.194],["B Lobby",-1271.6421,-1983.6248],["Defender Spawn",2142.3635,-8964.969],["Mid Bottom",1922.6552,-2899.4626],["Mid Mail",1155.3333,-4808.6436],["Mid Top",2021.9575,-4596.936],["Mid Vent",3155.1648,-5338.5215]]
+    },
+    "fracture": {
+      "name": "Fracture", "uuid": "b529448b-4d60-346e-e89e-00a4c527a405", "map_url": "/Game/Maps/Canyon/Canyon",
+      "transform": {"x_multiplier": 0.000078, "y_multiplier": -0.000078, "x_scalar_to_add": 0.556952, "y_scalar_to_add": 1.155886},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["Bridge",13204,-756],["B Bench",11473,-2897],["B Arcade",10181,-4179],["B Tower",9155,-5601],["B Site",8178,-5942],["B Generator",8362,-3380],["B Link",9198,-2741],["B Canteen",7111,-3138],["A Link",8578,1302],["Defender Spawn",9156,-677],["B Main",5967,-5343],["B Tree",4965,-4109],["B Tunnel",7402,-4058],["A Hall",5063.5464,2057.6648],["A Door",5807.855,1940.4603],["A Rope",6638.828,1052.6461],["A Main",5878.792,3450.9639],["A Site",8125.7627,3373.7861],["A Drop",9306.803,2826.1626],["A Dish",11296.665,1391.7144],["A Gate",12962,1565],["Attacker Spawn",4345.554,-948.4505]]
+    },
+    "bind": {
+      "name": "Bind", "uuid": "2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba", "map_url": "/Game/Maps/Duality/Duality",
+      "transform": {"x_multiplier": 0.000059, "y_multiplier": -0.000059, "x_scalar_to_add": 0.576941, "y_scalar_to_add": 0.967566},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Short", "B": "B Long"},
+      "callouts": [["A Exit",7550.4106,5874.497],["A Link",6365.635,-1007.0208],["A Lobby",6113.239,3158.823],["A Short",7983.3467,803.96063],["A Site",10747.902,2664.4436],["A Teleporter",9432.303,489.8803],["Attacker Spawn",161.64832,77.51108],["B Exit",8921.412,-1763.2295],["B Hall",12981.879,-4941.7544],["B Link",6361.57,-2621.1829],["B Fountain",5737.1484,-5390.446],["B Long",7666.669,-6512.8022],["B Short",7424.1313,-3056.4531],["B Site",11108.108,-4831.4585],["B Teleporter",9027.776,-7223.8066],["B Window",8826.788,-4309.4116],["A Bath",9106.541,4449.6587],["Cave",3920.3887,256.94193],["A Cubby",8605.168,174.89832],["Defender Spawn",14641.918,-1017.6743],["B Elbow",11212.901,-7095.3335],["B Garden",9144.103,-5598.1274],["A Lamps",10649.471,79.904434],["A Tower",12872.583,2556.7708]]
+    },
+    "breeze": {
+      "name": "Breeze", "uuid": "2fb9a4fd-47b8-4e7d-a969-74b4046ebd53", "map_url": "/Game/Maps/Foxtrot/Foxtrot",
+      "transform": {"x_multiplier": 0.00007, "y_multiplier": -0.00007, "x_scalar_to_add": 0.465123, "y_scalar_to_add": 0.833078},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Bridge", "B": "B Main"},
+      "callouts": [["Mid Hall",4256.5713,2491.0493],["A Bridge",8400,3525],["Defender Spawn",8900,3525],["Arches",9400,-1300],["Mid Wood Doors",4825,2550],["Mid Pillar",4175,475],["Mid Top",6175,525],["Mid Nest",8650,275],["B Window",2225,-4175],["B Main",3550,-4450],["B Elbow",4675,-2900],["B Site",6450,-5650],["B Tunnel",6450,-1450],["A Ramp",7300,2725],["B Back",7550,-5675],["B Wall",8550,-3000],["Mid Cannon",2900,-1850],["Mid Bottom",1575,475],["A Lobby",-1250,3400],["A Shop",2150,4250],["A Site",4825,6325],["A Pyramids",5200,5450],["Attacker Spawn",-575,-450]]
+    },
+    "abyss": {
+      "name": "Abyss", "uuid": "224b0a95-48b9-f703-1bd8-67aca101a61f", "map_url": "/Game/Maps/Infinity/Infinity",
+      "transform": {"x_multiplier": 0.000081, "y_multiplier": -0.000081, "x_scalar_to_add": 0.5, "y_scalar_to_add": 0.5},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["A Bridge",5700,-375],["A Link",2800,-2450],["A Lobby",3250,3400],["A Main",3800,1650],["A Site",4300,-200],["Attacker Spawn",950,4950],["A Tower",3025,-125],["Mid Bend",-1700,1075],["B Link",-2000,-2350],["B Lobby",-3650,4025],["B Main",-4450,1525],["B Nest",-4975,2150],["Mid Bottom",-400,575],["B Site",-4425,-1175],["Mid Catwalk",600,525],["B Danger",-5850,700],["Defender Spawn",950,-5275],["Mid Library",-325,-600],["A Secret",3775,-3850],["A Security",4900,-2975],["Mid Top",775,-2375],["B Tower",-3925,-2500],["A Vent",1700,-325]]
+    },
+    "lotus": {
+      "name": "Lotus", "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9", "map_url": "/Game/Maps/Jam/Jam",
+      "transform": {"x_multiplier": 0.000072, "y_multiplier": -0.000072, "x_scalar_to_add": 0.454789, "y_scalar_to_add": 0.917752},
+      "site_anchors": {"A": "A Site", "B": "B Site", "C": "C Site"}, "chokes": {"A": "A Main", "B": "B Main", "C": "C Main"},
+      "callouts": [["A Top",9260.3,5045.5884],["A Drop",9516.38,6092.8936],["A Site",7735.5396,5557.309],["A Hut",7917.4614,5557.309],["A Tree",6149.525,5557.309],["A Door",5608.7563,5203.91],["A Main",5288.3022,4159.762],["A Rubble",4401.0713,4918.189],["A Root",4401.0713,3294.1523],["A Lobby",2685.951,2927.1755],["C Lobby",1403.5685,-1576.5884],["B Pillars",3565.3691,668.18317],["B Main",4876.832,-47.87195],["C Door",4818.6655,-1752.8021],["B Site",6368.0327,668.18317],["A Link",6011.0664,2087.6528],["B Upper",7682.943,1517.3606],["C Waterfall",6719.804,-1994.2986],["C Link",7504.109,-1377.893],["A Stairs",8257.875,3860.9312],["C Mound",3863.7183,-1576.5884],["C Main",5311.2646,-3148.162],["C Bend",5657.522,-5281.4395],["C Site",6676.6636,-4265.876],["C Hall",7902.0615,-4265.876],["C Gravel",8936.881,-1752.2874],["Defender Spawn",9686.767,1697.8223],["Attacker Spawn",1401.2915,777.29834]]
+    },
+    "sunset": {
+      "name": "Sunset", "uuid": "92584fbe-486a-b1b2-9faa-39b0f486b498", "map_url": "/Game/Maps/Juliett/Juliett",
+      "transform": {"x_multiplier": 0.000078, "y_multiplier": -0.000078, "x_scalar_to_add": 0.5, "y_scalar_to_add": 0.515625},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["B Boba",2200,-4800],["Mid Tiles",-1800,400],["B Market",-200,-3400],["B Site",-600,-5850],["B Main",-2000,-5650],["B Lobby",-3400,-2600],["Mid Bottom",-1800,-2025],["Mid Courtyard",-600,-1200],["A Lobby",-1800,2000],["A Main",-400,2200],["A Link",2200,3000],["A Site",1000,3200],["A Elbow",200,4200],["A Alley",3400,3600],["Defender Spawn",3805.4785,-1989.0962],["Mid Top",2000,-2000],["Attacker Spawn",-6025,-400]]
+    },
+    "pearl": {
+      "name": "Pearl", "uuid": "fd267378-4d1d-484f-ff52-77821ed10dc2", "map_url": "/Game/Maps/Pitt/Pitt",
+      "transform": {"x_multiplier": 0.000078, "y_multiplier": -0.000078, "x_scalar_to_add": 0.480469, "y_scalar_to_add": 0.916016},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["B Hall",7495.6177,-4954.14],["Mid Doors",4701.24,597.23285],["Mid Connector",6047.0464,1800.0436],["Water",7808.019,1800.0419],["Defender Spawn",11092.458,378.79883],["A Flowers",9263.969,2507.3403],["A Secret",10458.144,3831.5127],["A Dugout",7660.6597,5854.0664],["A Site",6613.846,5569.5254],["Records",8973.152,-1470.2677],["Mid Top",2075,725],["B Tunnel",8973.152,-2155.1323],["B Tower",8533.423,-2851.3516],["A Main",6368.5713,3825],["A Restaurant",4430.452,2813.1267],["B Link",4503.3633,-591.64435],["A Art",4561.95,3406.8806],["A Link",6055.2104,3782.704],["Mid Plaza",2750,-325],["Mid Shops",800,-1450],["B Club",800,-1450],["B Ramp",1750,-3800],["B Main",4050,-4375],["B Site",5800,-2850],["B Screen",6260.4326,-5000.933],["Attacker Spawn",-550,-600]]
+    },
+    "summit": {
+      "name": "Summit", "uuid": "756da597-416b-c0f2-f47b-afbdf28670bc", "map_url": "/Game/Maps/Plummet/Plummet",
+      "transform": {"x_multiplier": 0.000075, "y_multiplier": -0.000075, "x_scalar_to_add": 0.047401, "y_scalar_to_add": 0.978891},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["Mid Bottom",7500,5825],["Mid Top",4025,6525],["A Lobby",3174.9998,8625],["A Main",5500,8625],["A Garden",7675,9925],["A Site",7675,11600],["A Art",9525,9925],["A Cave",9525,12125],["A Hall",9525,8600],["A Link",8250,8050],["B Lobby",5125,3225],["Defender Spawn",12075,6175],["Mid Window",8700,5825],["B Gym",10525,3100.0002],["B Trophy",9075,3675.0002],["B Tower",10175,1450.0001],["B Drop",9850,75.00015],["B Site",8550,1375.0001],["B Link",7500,3775],["Mid Fountain",5675,6175],["Mid Bend",6475,7850],["Mid Tiles",4960.938,4233.579],["B Main",6500,1849.9999],["Attacker Spawn",1100,-100]]
+    },
+    "icebox": {
+      "name": "Icebox", "uuid": "e2ad5c54-4114-a870-9641-8ea21279579a", "map_url": "/Game/Maps/Port/Port",
+      "transform": {"x_multiplier": 0.000072, "y_multiplier": -0.000072, "x_scalar_to_add": 0.460214, "y_scalar_to_add": 0.304687},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Belt", "B": "B Garage"},
+      "callouts": [["B Garage",-1250,-1425],["A Belt",-7200,-850],["A Nest",-6650,900],["A Pipes",-6150,450],["A Rafters",-6450,4250],["A Screen",-5100,3325],["A Site",-6400,3200],["Attacker Spawn",-3925,-4450],["B Yellow",2050,-25],["B Back",251,4269],["B Cubby",1050,-975],["B Green",-450,-700],["B Hall",300,3050],["B Hut",-1425,4400],["B Kitchen",-2221.3618,3403.649],["B Orange",-632,1700],["B Site",1725,2575],["B Snowman",2250,3960.3218],["B Snow Pile",-1775,2500],["B Tube",-2300,1275],["Defender Spawn",-3750,7075],["Mid Blue",-2825,975],["Mid Boiler",-3375,2925],["Mid Pallet",-4450,1775],["B Fence",363,3595]]
+    },
+    "corrode": {
+      "name": "Corrode", "uuid": "1c18ab1f-420d-0d8b-71d0-77ad3c439115", "map_url": "/Game/Maps/Rook/Rook",
+      "transform": {"x_multiplier": 0.00007, "y_multiplier": -0.00007, "x_scalar_to_add": 0.526158, "y_scalar_to_add": 0.5},
+      "site_anchors": {"A": "A Site", "B": "B Site"}, "chokes": {"A": "A Main", "B": "B Main"},
+      "callouts": [["A Crane",4236.0996,-4045.004],["A Elbow",5583.2793,-2074.4995],["A Link",1783.2793,-1049.5073],["A Lobby",4333.2793,2600.4976],["A Main",5933.2793,1225.4977],["A Pocket",5583.2793,-799.4995],["A Site",3458.2793,-1824.5004],["Attacker Spawn",-25,5675],["A Yard",4333.2793,-799.50256],["B Arch",-3098.5598,-4399.515],["B Elbow",-5591.7236,-2924.5183],["B Link",-1291.7185,-1824.5093],["B Lobby",-1666.7264,2775.4875],["B Main",-2716.7236,750.4862],["Mid Bottom",133.27757,175.49072],["B Site",-2716.7234,-1174.5138],["B Tower",-3516.7236,-2924.5183],["Defender Spawn",8.286561,-5749.507],["Mid Stairs",133.28067,-1474.5093],["Mid Window",133.28421,-3099.5093],["Mid Top",133.2815,-1824.5093]]
+    },
+    "haven": {
+      "name": "Haven", "uuid": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047", "map_url": "/Game/Maps/Triad/Triad",
+      "transform": {"x_multiplier": 0.000075, "y_multiplier": -0.000075, "x_scalar_to_add": 1.09345, "y_scalar_to_add": 0.642728},
+      "site_anchors": {"A": "A Site", "B": "B Site", "C": "C Site"}, "chokes": {"A": "A Long", "B": "B Site", "C": "C Long"},
+      "callouts": [["A Garden",3100.261,-4683.6016],["A Link",4244.4214,-10715.68],["A Lobby",3438.537,-6260.409],["A Long",6209.695,-6901.142],["A Sewer",3452.8735,-7915.7246],["A Site",6309.3076,-9225.703],["Attacker Spawn",1741.7622,-2642.7925],["B Back",1966.1608,-10664.775],["B Site",1884.706,-9231.335],["C Link",-87.761444,-10004.415],["C Lobby",-1642.189,-5720.345],["C Long",-3356.814,-5990.872],["C Garage",180.07678,-7999.5845],["C Window",-10.126678,-8993.241],["C Site",-2378.1328,-9010.557],["C Cubby",-2119.7693,-6561.603],["Defender Spawn",2946.3042,-12714.707],["Mid Doors",151.11594,-6262.9155],["Mid Courtyard",1822.1299,-6712.6875],["Mid Window",1950.2218,-5567.912],["A Tower",6721.4043,-10472.5205]]
+    }
+  }
+}

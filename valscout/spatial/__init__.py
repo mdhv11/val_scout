@@ -1,0 +1,1 @@
+"""Map coordinate and callout helpers."""

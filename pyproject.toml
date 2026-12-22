@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valscout"
+version = "0.1.0"
+description = "Local GRID VALORANT tactical scouting"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1",
+    "fastapi>=0.115",
+    "pyarrow>=18",
+    "pydantic>=2.9",
+    "PyYAML>=6.0",
+    "uvicorn[standard]>=0.32",
+    "zstandard>=0.23",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "pytest>=8.3"]
+
+[tool.setuptools.packages.find]
+include = ["valscout*"]
+
+[tool.setuptools.package-data]
+valscout = ["static/*.json", "static/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

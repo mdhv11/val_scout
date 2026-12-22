@@ -1,0 +1,1 @@
+"""VAL Scout backend package."""
