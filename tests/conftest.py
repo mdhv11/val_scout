@@ -38,14 +38,28 @@ def scout_connection() -> Iterator[duckdb.DuckDBPyConnection]:
         ],
     )
     connection.execute(
-        "CREATE TABLE weapon_holdings (series_id VARCHAR, game_id VARCHAR, round_no INTEGER, "
+        "CREATE TABLE weapon_holdings (event_id VARCHAR, series_id VARCHAR, game_id VARCHAR, round_no INTEGER, "
         "player_id VARCHAR, player_name VARCHAR, team_id VARCHAR, team_name VARCHAR, agent VARCHAR, "
         "weapon VARCHAR, acquired_via VARCHAR, side VARCHAR, setup_x DOUBLE, setup_y DOUBLE, "
         "setup_t_s DOUBLE, callout VARCHAR, aggression VARCHAR)"
     )
     connection.execute(
-        "INSERT INTO weapon_holdings VALUES ('s1', 'g1', 1, 'p1', 'Player One', 't1', 'Cloud9', "
+        "INSERT INTO weapon_holdings VALUES ('buy-1', 's1', 'g1', 1, 'p1', 'Player One', 't1', 'Cloud9', "
         "'Jett', 'Operator', 'purchase', 'def', 1, 2, 3, 'A Main', NULL)"
+    )
+    connection.execute(
+        "CREATE TABLE bomb_events (event_id VARCHAR, series_id VARCHAR, game_id VARCHAR, "
+        "round_no INTEGER, t_round_s DOUBLE, action VARCHAR, player_id VARCHAR, "
+        "player_name VARCHAR, team_id VARCHAR, team_name VARCHAR, agent VARCHAR, side VARCHAR, "
+        "x DOUBLE, y DOUBLE, callout VARCHAR, site VARCHAR)"
+    )
+    connection.executemany(
+        "INSERT INTO bomb_events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [
+            ("b1", "s1", "g1", 1, 35.0, "plant", "p1", "Player One", "t1", "Cloud9", "Jett", "atk", 5321.6206, -4710.1274, "A Main", "A"),
+            ("b2", "s1", "g1", 2, 15.0, "plant", "p2", "Player Two", "t1", "Cloud9", "Omen", "atk", 5321.6206, -4710.1274, "A Main", "A"),
+            ("b3", "s1", "g1", 2, 45.0, "defuse", "p3", "Player Three", "t1", "Cloud9", "Sage", "def", 5321.6206, -4710.1274, "A Main", "A"),
+        ],
     )
     yield connection
     connection.close()

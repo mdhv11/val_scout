@@ -79,13 +79,14 @@ def options(
         where, parameters = _round_filter(team, map)
         rows = fetch_dicts(
             connection,
-            "SELECT DISTINCT wh.weapon AS value FROM weapon_holdings wh "
+            "SELECT DISTINCT lower(wh.weapon) AS value FROM weapon_holdings wh "
             "JOIN rounds r ON wh.series_id = r.series_id AND wh.game_id = r.game_id "
             "AND wh.round_no = r.round_no AND wh.team_id = r.team_id "
             f"WHERE {where} AND wh.weapon IS NOT NULL ORDER BY value",
             parameters,
         )
-        weapons = [str(row["value"]) for row in rows]
+        # Sources spell the same weapon differently, so the picker offers one label per weapon.
+        weapons = [str(row["value"]).title() for row in rows]
 
     return {
         "teams": teams,

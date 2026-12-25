@@ -9,7 +9,10 @@ from typing import Any, Iterable
 from valscout.spatial.abilities import categorize_ability
 from valscout.spatial.callouts import nearest_callout
 from valscout.spatial.maps import get_map_definition
+from valscout.spatial.setups import nearest_site
 
+
+TITLE = "val"
 
 TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     "rounds": ("series_id", "game_id", "map", "patch", "round_no", "team_id", "team_name", "side", "won", "start_ts", "comp_key"),
@@ -17,7 +20,14 @@ TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     "kills": ("event_id", "series_id", "game_id", "round_no", "t_round_s", "killer_id", "killer_name", "victim_id", "victim_name", "weapon", "kx", "ky", "vx", "vy"),
     "purchases": ("event_id", "series_id", "game_id", "round_no", "t_round_s", "player_id", "player_name", "team_id", "team_name", "agent", "item", "acquired_via"),
     "weapon_holdings": ("event_id", "series_id", "game_id", "round_no", "player_id", "player_name", "team_id", "team_name", "agent", "weapon", "acquired_via", "side", "setup_x", "setup_y", "setup_t_s", "callout", "aggression"),
+    "bomb_events": ("event_id", "series_id", "game_id", "round_no", "t_round_s", "action", "player_id", "player_name", "team_id", "team_name", "agent", "side", "x", "y", "callout", "site"),
 }
+
+BOMB_ACTIONS: tuple[tuple[str, str], ...] = (
+    ("completed-plantbomb", "plant"),
+    ("completed-defusebomb", "defuse"),
+    ("completed-begindefusebomb", "defuse_started"),
+)
 
 
 def _norm_key(value: str) -> str:
@@ -117,7 +127,9 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
     if not path.is_file():
         return []
     with path.open(newline="", encoding="utf-8-sig") as stream:
-        return list(csv.DictReader(stream))
+        rows = list(csv.DictReader(stream))
+    # meta/ is shared by every GRID title, so drop the rows of other games such as League of Legends.
+    return [row for row in rows if str(row.get("title", TITLE)).lower() == TITLE]
 
 
 def load_metadata(meta_dir: str | Path) -> dict[str, Any]:
@@ -166,14 +178,20 @@ def _map_name(value: Any) -> str | None:
     return definition["name"] if definition else name
 
 
-def _event_map_name(event: dict[str, Any]) -> str | None:
+def _event_map_names(event: dict[str, Any]) -> dict[str | None, str]:
+    """Return the map of every game an event mentions, keyed by game id.
+
+    One event can carry the whole series state, which lists every game of the series with
+    its own map, so maps are matched to their game id instead of taking the first one found.
+    A map carried by a node without an id is stored under ``None``.
+    """
+    found: dict[str | None, str] = {}
     for source_name in ("target", "actor", "seriesState", "seriesStateDelta"):
         for node in _walk(event.get(source_name)):
-            value = _first(node, "map", "mapName")
-            name = _map_name(value)
+            name = _map_name(_first(node, "map", "mapName"))
             if name:
-                return name
-    return None
+                found.setdefault(_id(node), name)
+    return found
 
 
 def _event_game_id(event: dict[str, Any], metadata: dict[str, Any]) -> str | None:
@@ -296,8 +314,57 @@ def _supplement_position(cast: dict[str, Any] | None) -> tuple[dict[str, float |
     return position, _coord(_first(view, "x")), _coord(_first(view, "y"))
 
 
+def _state_position(state: Any) -> dict[str, float | None]:
+    """Return the live map position carried by a full-state player entity."""
+    return _position(_first(state, "position") or _first(_first(state, "game"), "position") or state)
+
+
+def _inventory_weapons(state: Any) -> list[str]:
+    items = _first(_first(state, "game"), "inventory")
+    entries = _first(items, "items") if isinstance(items, dict) else None
+    names = []
+    for entry in entries if isinstance(entries, list) else []:
+        quantity = _first(entry, "quantity")
+        if quantity is not None and not quantity:
+            continue
+        name = _name(entry)
+        if _is_profile_weapon(name):
+            names.append(str(name))
+    return names
+
+
+def _bomb_action(lower_type: str) -> str | None:
+    for marker, action in BOMB_ACTIONS:
+        if marker in lower_type:
+            return action
+    return None
+
+
 def _row(table: str, values: dict[str, Any]) -> dict[str, Any]:
     return {column: values.get(column) for column in TABLE_COLUMNS[table]}
+
+
+POSITION_COLUMNS: dict[str, tuple[str, str]] = {
+    "ability_casts": ("x", "y"),
+    "weapon_holdings": ("setup_x", "setup_y"),
+    "bomb_events": ("x", "y"),
+}
+
+
+def _assign_locations(tables: dict[str, list[dict[str, Any]]], map_by_game: dict[str, str]) -> None:
+    """Resolve callouts once the map of every game is known.
+
+    A game only reveals its map part way through its event stream, so labelling positions
+    while reading would attach another map's callouts to the earliest events.
+    """
+    for table, (x_column, y_column) in POSITION_COLUMNS.items():
+        for row in tables.get(table, []):
+            map_name = map_by_game.get(row.get("game_id"))
+            x, y = row.get(x_column), row.get(y_column)
+            point = nearest_callout(map_name, x, y)
+            row["callout"] = point.name if point else None
+            if "site" in row:
+                row["site"] = nearest_site(map_name, x, y)
 
 
 def normalize_series(
@@ -371,12 +438,18 @@ def normalize_series(
 
             game_meta = _game_metadata(game_id, metadata)
             if game_id:
-                event_map = _event_map_name(event)
-                metadata_map = _map_name(_first(game_meta, "map", "mapName"))
-                if event_map:
-                    map_by_game[game_id] = event_map
-                elif metadata_map:
-                    map_by_game.setdefault(game_id, metadata_map)
+                if game_id not in map_by_game:
+                    found = _event_map_names(event)
+                    for found_id, found_map in found.items():
+                        if found_id:
+                            map_by_game.setdefault(found_id, found_map)
+                    # An unidentified map is only safe to use when the event names one map.
+                    if game_id not in map_by_game and len(set(found.values())) == 1:
+                        map_by_game[game_id] = next(iter(found.values()))
+                if game_id not in map_by_game:
+                    metadata_map = _map_name(_first(game_meta, "map", "mapName"))
+                    if metadata_map:
+                        map_by_game[game_id] = metadata_map
                 patch = _first(game_meta, "patch", "version")
                 if patch is not None:
                     patch_by_game.setdefault(game_id, str(patch))
@@ -423,8 +496,6 @@ def normalize_series(
                 ability = _ability_name(event)
                 cast = supplement_by_event.get(event_id or "")
                 position, aim_x, aim_y = _supplement_position(cast)
-                map_name = map_by_game.get(game_id)
-                callout = nearest_callout(map_name, position["x"], position["y"])
                 tables["ability_casts"].append(_row("ability_casts", {
                     "event_id": event_id,
                     "series_id": series_id or _id(envelope.get("seriesId")),
@@ -440,8 +511,7 @@ def normalize_series(
                     "category": categorize_ability(ability),
                     "side": actor_player["side"],
                     "x": position["x"], "y": position["y"], "z": position["z"],
-                    "aim_x": aim_x, "aim_y": aim_y,
-                    "callout": callout.name if callout else None,
+                    "aim_x": aim_x, "aim_y": aim_y, "callout": None,
                 }))
 
             if "killed-player" in lower_type:
@@ -467,7 +537,6 @@ def normalize_series(
 
                 if _is_profile_weapon(weapon):
                     x, y = killer_position["x"], killer_position["y"]
-                    callout = nearest_callout(map_by_game.get(game_id), x, y)
                     tables["weapon_holdings"].append(_row("weapon_holdings", {
                         "event_id": event_id, "series_id": series_id or _id(envelope.get("seriesId")),
                         "game_id": game_id, "round_no": current_round,
@@ -475,8 +544,39 @@ def normalize_series(
                         "team_id": actor_player["team_id"], "team_name": actor_player["team_name"],
                         "agent": actor_player["agent"], "weapon": weapon, "acquired_via": "kill",
                         "side": actor_player["side"], "setup_x": x, "setup_y": y,
-                        "setup_t_s": elapsed, "callout": callout.name if callout else None,
-                        "aggression": None,
+                        "setup_t_s": elapsed, "callout": None, "aggression": None,
+                    }))
+
+            bomb_action = _bomb_action(lower_type)
+            if bomb_action and actor_player["player_id"]:
+                position = _state_position(actor_player["state"])
+                tables["bomb_events"].append(_row("bomb_events", {
+                    "event_id": event_id, "series_id": series_id or _id(envelope.get("seriesId")),
+                    "game_id": game_id, "round_no": current_round, "t_round_s": elapsed,
+                    "action": bomb_action,
+                    "player_id": actor_player["player_id"], "player_name": actor_player["player_name"],
+                    "team_id": actor_player["team_id"], "team_name": actor_player["team_name"],
+                    "agent": actor_player["agent"], "side": actor_player["side"],
+                    "x": position["x"], "y": position["y"],
+                    "callout": None, "site": None,
+                }))
+
+            # Full-state events list each player's inventory, which observes weapon possession
+            # directly instead of inferring it from kills.
+            for player in (actor_player, target_player):
+                if not player["player_id"]:
+                    continue
+                position = _state_position(player["state"])
+                for weapon in _inventory_weapons(player["state"]):
+                    tables["weapon_holdings"].append(_row("weapon_holdings", {
+                        "event_id": f"{event_id}:{player['player_id']}:{_norm_key(weapon)}",
+                        "series_id": series_id or _id(envelope.get("seriesId")),
+                        "game_id": game_id, "round_no": current_round,
+                        "player_id": player["player_id"], "player_name": player["player_name"],
+                        "team_id": player["team_id"], "team_name": player["team_name"],
+                        "agent": player["agent"], "weapon": weapon, "acquired_via": "inventory",
+                        "side": player["side"], "setup_x": position["x"], "setup_y": position["y"],
+                        "setup_t_s": elapsed, "callout": None, "aggression": None,
                     }))
 
             if "purchased-item" in lower_type or "pickedup-item" in lower_type:
@@ -536,7 +636,7 @@ def normalize_series(
             tables["rounds"].append(_row("rounds", {
                 "series_id": series_id,
                 "game_id": game_id,
-                "map": round_data.get("map"),
+                "map": map_by_game.get(game_id) or round_data.get("map"),
                 "patch": round_data.get("patch"),
                 "round_no": round_data["round_no"],
                 "team_id": team_id,
@@ -547,10 +647,15 @@ def normalize_series(
                 "comp_key": ",".join(composition) if len(composition) == 5 else None,
             }))
 
+    _assign_locations(tables, map_by_game)
+
     if invalid_games:
         for table_rows in tables.values():
             table_rows[:] = [row for row in table_rows if row.get("game_id") not in invalid_games]
     if reversed_event_ids:
         for table_rows in tables.values():
-            table_rows[:] = [row for row in table_rows if row.get("event_id") not in reversed_event_ids]
+            table_rows[:] = [
+                row for row in table_rows
+                if str(row.get("event_id") or "").split(":")[0] not in reversed_event_ids
+            ]
     return tables

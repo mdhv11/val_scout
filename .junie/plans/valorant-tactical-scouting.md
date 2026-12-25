@@ -220,7 +220,7 @@ Running `python main.py ingest --raw data/raw` turns the local starter files int
 - Add the FastAPI app with CORS, `routers/meta.py` (filter options) and `routers/utility.py`.
 - Add the `test_spatial.py`, `test_utility.py` and API contract tests.
 
-### * Step 3: Implement Operator/Odin profiler analytics and API
+### ✓ Step 3: Implement Operator/Odin profiler analytics and API
 `POST /api/operator/profile` returns buy rate, holders, setup heatmap, aggression, timing buckets and possession changes.
 - Write `analytics/operator.py`:
   - possession per round
@@ -232,7 +232,7 @@ Running `python main.py ingest --raw data/raw` turns the local starter files int
 - Generate tendency text such as "80% 0–20s at A Long", with evidence attached.
 - Add `routers/operator.py` and the `test_operator.py` tests.
 
-###   Step 4: Build the React coach dashboard for utility and operator views
+### ✓ Step 4: Build the React coach dashboard for utility and operator views
 Coaches can filter and explore utility and Operator tendencies on interactive minimaps in the browser.
 - Scaffold `web/` with Vite, React, TypeScript and TanStack Query, and add the minimap images in `public/minimaps/`.
 - Build the `FilterBar` component, with filter state kept in the URL query string and options loaded from `/api/meta/options`.
@@ -240,7 +240,7 @@ Coaches can filter and explore utility and Operator tendencies on interactive mi
 - Build `UtilityPage` and `OperatorPage`: holder share chart, timing bars, possession timeline and setup heatmap.
 - Check with `npm run build` and a smoke run against the API.
 
-###   Step 5: Add anti-strat suggestions and Cloud9 self-scouting
+### ✓ Step 5: Add anti-strat suggestions and Cloud9 self-scouting
 Strong tendencies show suggested counters for Cloud9, and a self-scout view shows Cloud9's own predictable habits.
 - Add `static/antistrat_rules.yaml` with rules for trap and placeable hotspots, smoke patterns and early aggressive Operator angles (e.g. clear utility first, flash or drone before peeking, delay the push past 20s).
 - Write `analytics/antistrat.py` to evaluate the rules against tendencies (≥40% and ≥8 rounds) and `routers/antistrat.py`.

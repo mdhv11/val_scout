@@ -23,23 +23,34 @@
 - [x] Build the Utility view with coordinate heatmap bins, ranked tendencies, and round evidence.
 - [x] Add responsive callout overlays and a callout picker to both minimap views.
 - [x] Show per-hex ability, agent and cast counts on click, tap or keyboard selection.
-- [ ] Add visible keyboard and touch details for Operator/Odin positions.
+- [x] Add keyboard and touch details for Operator/Odin positions, including a picker for overlapping observations.
 - [x] Build the Operator/Odin view with holder shares, timing bars, and observed kill positions. Label the source of each observation and explain incomplete purchase coverage.
-- [ ] Handle loading, errors, and empty results in both views. Verify keyboard access to filters and map details.
+- [x] Handle loading, errors, and empty results in both views. Verify keyboard access to filters and map details.
 - [x] Verify the production build and smoke-test both views in Firefox with locally imported series `2748743`. Verify that a team can be loaded from the URL and stays selected when switching views.
 
 ## Finish the Operator/Odin profiler
 
-- [ ] Audit several indexed series for purchase, inventory, and transfer coverage. Report coverage and keep unobserved quantities unknown.
-- [ ] Identify direct defensive setup positions where the feed supports them. Label kill or death positions as fallback observations with their own provenance.
-- [ ] Define and test the site-anchor heuristic for aggressive and passive setups. Leave the classification unknown when the evidence is insufficient.
-- [ ] Add an evidence-backed setup heatmap and ranked location and timing tendencies.
-- [ ] Add a possession timeline across rounds and matches. Distinguish observed changes in holder from confirmed transfers and avoid inferring transfers across missing observations.
+- [x] Audit several indexed series for purchase, inventory, and transfer coverage. Report coverage and keep unobserved quantities unknown.
+- [x] Identify direct defensive setup positions where the feed supports them. Label kill or death positions as fallback observations with their own provenance.
+- [x] Define and test the site-anchor heuristic for aggressive and passive setups. Leave the classification unknown when the evidence is insufficient.
+- [x] Add an evidence-backed setup heatmap and ranked location and timing tendencies.
+- [x] Add a possession timeline across rounds and matches. Distinguish observed changes in holder from confirmed transfers and avoid inferring transfers across missing observations.
 
-## Future scope
+## Counters and self-scouting
 
-- [ ] Add evidence-backed gameplay counter suggestions for repeated utility and Operator tendencies. Test the planned thresholds of at least 40% and at least 8 observed rounds.
-- [ ] Add a Cloud9 self-scout view with callout repetition and predictability scoring, backed by the same sample counts.
-- [ ] Integrate counter suggestions and self-scouting into the React dashboard after the two primary views work end to end.
+- [x] Add evidence-backed gameplay counter suggestions for repeated utility and Operator tendencies. Test the planned thresholds of at least 40% and at least 8 observed rounds.
+- [x] Add a Cloud9 self-scout view with callout repetition and predictability scoring, backed by the same sample counts.
+- [x] Integrate counter suggestions and self-scouting into the React dashboard after the two primary views work end to end.
+
+## Dataset coverage
+
+- [x] Ingest the full local VALORANT index instead of single series, so the dashboard offers every team. Add parallel `--workers` normalization.
+- [x] Assign callouts and sites after a series is fully read, so events are not labelled with another map's callouts.
+- [x] Extract spike plant and defuse events with planter positions, and report plant rate, site split, plant heatmap, timing and ranked plant callouts.
+- [x] Observe weapon possession from full-state inventories where the feed carries them, alongside the kill and death fallbacks.
+
+- [x] Give each game of a series its own map, and drop positions that fall outside the minimap.
+
+Remaining: re-ingest the dataset so the stored maps are rebuilt, verify Summit when match data is available, and keep auditing weapon coverage as more series are ingested.
 
 The planned scope uses local GRID files. Live GRID API ingestion, exact ability landing reconstruction, chat, and account authentication are outside the current scope.

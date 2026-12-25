@@ -9,4 +9,4 @@ web/dist/
 data/raw/
 data/processed/
 *.parquet
-*.jsonl.zst
+*.jsonl.zstweb/tsconfig.tsbuildinfo

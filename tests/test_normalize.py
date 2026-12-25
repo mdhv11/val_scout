@@ -135,6 +135,43 @@ def test_normalize_builds_composition_only_from_five_agents() -> None:
     assert by_team["t1"]["comp_key"] == "Cypher,Jett,Omen,Sage,Sova"
 
 
+def _series_state_envelope(game_id: str) -> dict:
+    return {
+        "occurredAt": "2025-01-01T10:00:00.000Z",
+        "seriesId": "42",
+        "events": [{
+            "id": f"start-{game_id}",
+            "type": "game-started-round",
+            "actor": {"type": "game", "id": game_id, "state": {"id": game_id}},
+            "action": "started",
+            "target": {"type": "round", "id": "round-1"},
+            "seriesState": {"id": "42", "games": [
+                {"id": "g-one", "map": {"name": "ascent"}},
+                {"id": "g-two", "map": {"name": "icebox"}},
+            ]},
+        }],
+    }
+
+
+def test_normalize_maps_each_game_to_its_own_map() -> None:
+    envelopes = [_series_state_envelope("g-one"), _series_state_envelope("g-two")]
+
+    tables = normalize_series(envelopes, series_id="42")
+
+    assert {row["game_id"]: row["map"] for row in tables["rounds"]} == {
+        "g-one": "Ascent", "g-two": "Icebox",
+    }
+
+
+def test_normalize_drops_positions_outside_the_map() -> None:
+    supplement = _read_jsonl(FIXTURES / "supplement.jsonl")
+    supplement[0]["interpolated"]["position"] = {"x": 900000.0, "y": 900000.0, "z": 0.0}
+
+    tables = normalize_series(_read_jsonl(FIXTURES / "events.jsonl"), supplement, series_id="42")
+
+    assert tables["ability_casts"][0]["callout"] is None
+
+
 def test_normalize_uses_scoped_kill_data_without_overwriting_game_id() -> None:
     envelopes = _read_jsonl(FIXTURES / "events.jsonl")
     event = next(

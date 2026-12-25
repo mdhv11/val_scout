@@ -39,6 +39,25 @@ def test_utility_and_metadata_api_contract(scout_connection) -> None:
         app.dependency_overrides.clear()
 
 
+def test_plant_api_contract(scout_connection) -> None:
+    app.dependency_overrides[get_db] = lambda: scout_connection
+    try:
+        with TestClient(app) as client:
+            response = client.post("/api/plants/profile", json={"team": "t1", "map": "Ascent"})
+            assert response.status_code == 200
+            payload = response.json()
+            assert payload["plant_rate"]["rounds"] == 2
+            assert payload["sites"][0]["site"] == "A"
+            assert payload["bins"][0]["count"] == 2
+            assert payload["tendencies"][0]["callout"] == "A Main"
+
+            no_data = client.post("/api/plants/profile", json={"team": "unknown-team"})
+            assert no_data.status_code == 200
+            assert no_data.json()["sites"] == []
+    finally:
+        app.dependency_overrides.clear()
+
+
 def test_filter_rejects_reversed_time_range() -> None:
     response = TestClient(app).post(
         "/api/utility/heatmap",

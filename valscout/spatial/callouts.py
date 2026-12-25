@@ -32,7 +32,7 @@ def callouts_for_map(map_name: Any) -> list[CalloutPoint]:
 
 
 def nearest_callout(map_name: Any, x: float | None, y: float | None) -> CalloutPoint | None:
-    if x is None or y is None:
+    if x is None or y is None or game_to_uv(map_name, x, y) is None:
         return None
     points = callouts_for_map(map_name)
     if not points:

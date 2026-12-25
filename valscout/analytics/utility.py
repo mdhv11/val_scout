@@ -2,40 +2,21 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from hashlib import sha1
-from math import sqrt
 from statistics import median
 from typing import Any
 
+from valscout.analytics.bins import HEX_SIZE, hex_bin
 from valscout.analytics.evidence import evidence_for
 from valscout.analytics.filters import cast_conditions, fetch_dicts, round_conditions, table_exists
 from valscout.api.schemas import ScoutFilter
 from valscout.spatial.callouts import nearest_callout
 from valscout.spatial.maps import game_to_uv
 
-HEX_SIZE = 0.035
 LANDING_PROJECTION_CM = 500.0
 
 
 def _round_key(row: dict[str, Any]) -> tuple[str | None, str | None, int | None]:
     return row.get("series_id"), row.get("game_id"), row.get("round_no")
-
-
-def _hex_bin(u: float, v: float) -> tuple[int, int, float, float]:
-    qf = (sqrt(3.0) / 3.0 * u - 1.0 / 3.0 * v) / HEX_SIZE
-    rf = (2.0 / 3.0 * v) / HEX_SIZE
-    xf, zf, yf = qf, rf, -qf - rf
-    rx, ry, rz = round(xf), round(yf), round(zf)
-    x_diff, y_diff, z_diff = abs(rx - xf), abs(ry - yf), abs(rz - zf)
-    if x_diff > y_diff and x_diff > z_diff:
-        rx = -ry - rz
-    elif y_diff > z_diff:
-        ry = -rx - rz
-    else:
-        rz = -rx - ry
-    q, r = rx, rz
-    center_u = HEX_SIZE * sqrt(3.0) * (q + r / 2.0)
-    center_v = HEX_SIZE * 1.5 * r
-    return q, r, center_u, center_v
 
 
 def _empty_result(rounds: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -98,7 +79,7 @@ def utility_heatmap(connection: Any, filters: ScoutFilter) -> dict[str, Any]:
             continue
         observed_rounds.add(_round_key(cast))
 
-        q, r, center_u, center_v = _hex_bin(*uv)
+        q, r, center_u, center_v = hex_bin(*uv)
         bin_key = (map_name, q, r)
         bin_value = bins.setdefault(bin_key, {
             "map": map_name, "u": center_u, "v": center_v, "points": [], "round_keys": set(),

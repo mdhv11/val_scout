@@ -7,6 +7,10 @@ from pathlib import Path
 from typing import Any
 
 
+# Minimap margin, in UV units, allowed for positions just outside the drawn image.
+UV_TOLERANCE = 0.02
+
+
 def _static_maps_path() -> Path:
     return Path(__file__).resolve().parents[1] / "static" / "maps.json"
 
@@ -54,6 +58,10 @@ def game_to_uv(map_name: Any, x: float | None, y: float | None) -> tuple[float, 
         # VALORANT map data stores image X from game Y, and image Y from game X.
         u = game_y * transform["x_multiplier"] + transform["x_scalar_to_add"]
         v = game_x * transform["y_multiplier"] + transform["y_scalar_to_add"]
+        # A point outside the minimap belongs to another map, so it is dropped instead of
+        # being drawn next to the image.
+        if not (-UV_TOLERANCE <= u <= 1 + UV_TOLERANCE and -UV_TOLERANCE <= v <= 1 + UV_TOLERANCE):
+            return None
         return u, v
     except (KeyError, TypeError, ValueError):
         return None

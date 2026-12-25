@@ -1,0 +1,59 @@
+rules:
+  - id: placeable-hotspot
+    source: utility
+    title: Clear the placeable before entry
+    when:
+      categories: [placeable]
+    detail: >-
+      {team} repeats {ability} at {callout} in {pct}% of rounds ({rounds}/{total_rounds}).
+      Open with a damage lineup or drone on that spot, then entry once the trap is gone.
+  - id: recon-hotspot
+    source: utility
+    title: Deny the recon angle
+    when:
+      categories: [recon]
+    detail: >-
+      {team} scans {callout} with {ability} in {pct}% of rounds ({rounds}/{total_rounds}).
+      Pre-place a smoke or hold the shot on the usual drone path before committing bodies.
+  - id: smoke-pattern
+    source: utility
+    title: Play around the repeated smoke
+    when:
+      categories: [smoke]
+    detail: >-
+      {team} smokes {callout} in {pct}% of rounds ({rounds}/{total_rounds}).
+      Set a default that uses the smoke as cover, or send one player wide of it for the flank read.
+  - id: stall-hotspot
+    source: utility
+    title: Break the stall early
+    when:
+      categories: [stall]
+    detail: >-
+      {team} stalls {callout} with {ability} in {pct}% of rounds ({rounds}/{total_rounds}).
+      Spend one utility to break the stall on contact instead of waiting it out, then take the space.
+  - id: flash-hotspot
+    source: utility
+    title: Turn away from the repeated flash
+    when:
+      categories: [flash]
+    detail: >-
+      {team} flashes into {callout} in {pct}% of rounds ({rounds}/{total_rounds}).
+      Hold off-angle and turn away on the pop sound, or counter-flash on the same timing.
+  - id: aggressive-operator-angle
+    source: operator
+    title: Punish the early aggressive angle
+    when:
+      aggression: [aggressive]
+    detail: >-
+      {team} takes an aggressive {weapon} angle at {callout} in {pct}% of rounds
+      ({rounds}/{total_rounds}). Flash or drone the angle first, or delay the push past 20s so the
+      hold goes stale.
+  - id: passive-operator-angle
+    source: operator
+    title: Pressure the passive hold
+    when:
+      aggression: [passive]
+    detail: >-
+      {team} holds a passive {weapon} angle at {callout} in {pct}% of rounds
+      ({rounds}/{total_rounds}). Smoke the long line of sight and trade the first contact, or fake
+      and rotate while the hold stays deep.

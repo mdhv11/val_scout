@@ -16,6 +16,10 @@ def build_parser() -> argparse.ArgumentParser:
     ingest.add_argument("--raw", type=Path, default=DEFAULT_RAW_DIR)
     ingest.add_argument("--output", type=Path, default=DEFAULT_PROCESSED_DIR)
     ingest.add_argument("--series", nargs="+", help="ingest only these GRID series IDs")
+    ingest.add_argument("--workers", type=int, default=1, help="parallel normalization processes")
+
+    audit = commands.add_parser("audit", help="report weapon observation coverage per ingested series")
+    audit.add_argument("--processed", type=Path, default=DEFAULT_PROCESSED_DIR)
 
     serve = commands.add_parser("serve", help="run the local analytics API")
     serve.add_argument("--host", default="127.0.0.1")
@@ -32,7 +36,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "ingest":
         from valscout.ingest.pipeline import ingest_dataset
 
-        ingest_dataset(args.raw, args.output, series_ids=args.series)
+        ingest_dataset(args.raw, args.output, series_ids=args.series, workers=args.workers)
+        return 0
+
+    if args.command == "audit":
+        import json
+
+        from valscout.analytics.coverage import weapon_coverage
+        from valscout.api.database import connect_store
+
+        print(json.dumps(weapon_coverage(connect_store(args.processed)), indent=2, default=str))
         return 0
 
     if args.command == "serve":
